@@ -133,6 +133,16 @@ type = "plugin_action"
 command = "persiyanov.reviewr.toggle"
 description = "reviewr: toggle review pane"
 
+## Plugin manager — list installed plugins, see which have updates (checked on
+## open), update with u / U.
+## Plugin: herdr plugin install speardragon/herdr-plugin-manager  (needs python3)
+
+[[keys.command]]
+key = "prefix+p"
+type = "plugin_action"
+command = "ray.plugin-manager.open"
+description = "open plugin manager"
+
 ## Popups (tmux: display-popup). Both inherit the focused pane's cwd.
 
 [[keys.command]]

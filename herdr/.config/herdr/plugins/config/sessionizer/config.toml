@@ -1,0 +1,38 @@
+# Sessionizer — fuzzy-open a project or worktree as a herdr workspace.
+# Layout: three single-pane tabs (Agent / Nvim / Git), focus on Agent.
+# Splits are made by hand when a specific case calls for one, so no tab
+# presets panes. Pane `title` is deliberately omitted — a manual pane name
+# would shadow herdr's show_agent_labels_on_pane_borders.
+
+[projects]
+roots = ["~/Development/Learningbank", "~/Development/Learningbank/devkit", "~/Development/Private", "~/dotfiles"]
+git_only = true
+depth = 2
+
+[ui]
+placement = "overlay"
+
+# Matches a tab label (or a pane title/id). "Agent" is the tab below.
+[layout]
+focus = "Agent"
+
+# Tab order follows the order of these tables.
+# Add `command = "claude"` / `"nvim"` / `"lazygit"` to a pane to auto-start it.
+
+[tabs.agent]
+label = "Agent"
+
+[[tabs.agent.panes]]
+id = "agent"
+
+[tabs.nvim]
+label = "Nvim"
+
+[[tabs.nvim.panes]]
+id = "nvim"
+
+[tabs.git]
+label = "Git"
+
+[[tabs.git.panes]]
+id = "git"
