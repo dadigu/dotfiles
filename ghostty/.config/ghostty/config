@@ -29,11 +29,8 @@ quick-terminal-position = top
 quick-terminal-screen = mouse
 quick-terminal-size = 55%
 
-# Cmd+Enter -> submit in Claude Code. Sends Ctrl+X then "s" as plain ASCII
-# (0x18 = Ctrl+X) instead of a CSI-u sequence: herdr 0.8.2 has no extended-keys
-# passthrough, so csi:13;2u never reaches the CLI. Bound to chat:submit in
-# ~/.claude/keybindings.json.
-keybind = cmd+enter=text:\x18s
+# Cmd+Enter does nothing (default is toggle_fullscreen, never used).
+keybind = cmd+enter=ignore
 
 # Cmd+<n> selects tmux window <n>. Terminals can't see Cmd (it has no byte
 # encoding), so Ghostty translates it to "tmux prefix + digit": \x00 is the
