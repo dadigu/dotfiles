@@ -38,12 +38,18 @@ read -r -p "Configure global git identity? [Y/n]: " gitcfg
 gitcfg="${gitcfg:-Y}"
 
 if [[ "$gitcfg" =~ ^[Yy]$ ]]; then
-  read -r -p "[Git config] Enter Your Name: " gituser
-  read -r -p "[Git config] Enter Your Email: " gitemail
-
-  git config --global user.name "$gituser"
-  git config --global user.email "$gitemail"
-  git config --global pull.rebase false
+  # Writes ~/.gitconfig.local (identity + optional per-folder identities). Shared settings come
+  # from the stowed git/.gitconfig (`make git`). Local copy if present, else from GitHub.
+  # A failure or Ctrl+C here only skips git setup; the rest of this script keeps going.
+  # (The no-op INT trap lets Ctrl+C stop the child script without stopping this one.)
+  trap ':' INT
+  if [ -f "$(dirname "$0")/git-identity.sh" ]; then
+    bash "$(dirname "$0")/git-identity.sh" || echo "Git identity setup skipped; continuing."
+  else
+    /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/dadigu/dotfiles/main/setup/git-identity.sh)" \
+      || echo "Git identity setup skipped; continuing."
+  fi
+  trap - INT
 else
   echo "Skipping git global config."
 fi
@@ -81,6 +87,7 @@ formulae=(
   bat
   bbrew
   btop
+  cocoapods
   diff-so-fancy
   diffnav
   eza
@@ -94,6 +101,7 @@ formulae=(
   lazysql
   neovim
   nmap
+  openjdk@17
   ripgrep
   sketchybar
   starship
@@ -112,6 +120,7 @@ formulae=(
 
 casks=(
   1password
+  android-studio
   appcleaner
   beekeeper-studio
   brave-browser

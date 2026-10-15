@@ -1,0 +1,16 @@
+# Shared git settings (stowed to ~/.gitconfig by `make git`).
+# Personal identity lives in ~/.gitconfig.local, written by setup/git-identity.sh and never committed.
+
+[pull]
+  rebase = false
+[core]
+  compression = 0
+  pager = delta --side-by-side
+[include]
+  path = ~/dotfiles/catppuccin/delta/catppuccin.gitconfig
+[delta]
+  features = catppuccin-macchiato
+
+# Keep last: identity + folder-specific identities (includeIf) for this machine.
+[include]
+  path = ~/.gitconfig.local
