@@ -1,0 +1,5 @@
+# lazybrew (lthiagol/lazybrew) — `lazybrew --config-sample` lists every key.
+gui:
+  theme: catppuccin-mocha
+brew:
+  update_on_start: auto          # brew update only when last update is older than update_stale_hours
