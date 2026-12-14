@@ -62,6 +62,7 @@ yabai -m rule --add app="^Messages$" manage=off grid=6:4:1:1:2:4
 yabai -m rule --add app="^Microsoft Outlook$" manage=off grid=10:8:1:1:6:8
 yabai -m rule --add app="^Raycast$" manage=off
 yabai -m rule --add app="^Raycast Beta$" sticky=on manage=off
+yabai -m rule --add app="^Tailscale$" manage=off
 yabai -m rule --add app="^System Settings$" manage=off
 yabai -m rule --add app="^Weather$" manage=off grid=6:4:1:1:2:4
 yabai -m rule --add app="^Google Chrome$" manage=off grid=10:8:1:1:6:8
