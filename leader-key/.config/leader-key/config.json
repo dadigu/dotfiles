@@ -8,9 +8,11 @@
           "value" : "/Applications/Ghostty.app"
         },
         {
+          "iconPath" : "globe",
           "key" : "b",
-          "type" : "application",
-          "value" : "/Applications/Vivaldi.app"
+          "label" : "Browser",
+          "type" : "command",
+          "value" : "/Users/daxi/dotfiles/scripts/open-default-browser.sh"
         },
         {
           "key" : "g",

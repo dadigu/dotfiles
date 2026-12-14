@@ -140,8 +140,10 @@ ctrl + lalt - r : yabai --restart-service # Yabai restart
 # shift + lalt - space : sketchybar --bar hidden=toggle
 
 # App Shortcuts
-alt + shift - return : open /Applications/Ghostty.app # Open terminal
-alt + shift - b : open /Applications/Vivaldi.app/ # Open browser
+alt + shift - return : open /Applications/Herdr.app # Open Herdr (main workspace)
+# Always a fresh Ghostty window (Omarchy-style), via Ghostty's AppleScript `new window`
+alt - return : osascript -e 'if application "Ghostty" is running then' -e 'tell application "Ghostty" to new window' -e 'end if' -e 'tell application "Ghostty" to activate'
+alt + shift - b : ~/dotfiles/scripts/open-default-browser.sh # Open default browser
 alt + shift - v : open /Applications/Visual\ Studio\ Code.app # Open code editor
 alt + shift - g : open /Applications/Ferdium.app # Open chat
 alt + shift - m : open /Applications/Spotify.app # Open Spotify
