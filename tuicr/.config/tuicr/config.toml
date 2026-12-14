@@ -47,3 +47,7 @@ comment_type_prefix = true
 scope_line = true
 pr_metadata = true
 legend = true
+
+# --- keys ------------------------------------------------------------------
+[keys.normal]
+"w" = "toggle-wrap"   # same as :wrap
