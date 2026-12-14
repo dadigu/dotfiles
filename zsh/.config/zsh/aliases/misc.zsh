@@ -78,3 +78,25 @@ function y() {
 # Display most used commands based of history
 alias zsh_stats="history 1 | awk '{CMD[\$2]++;count++;} END { for (a in CMD) print CMD[a] \" \" CMD[a]/count*100 \"% \" a;}' | grep -v './' | column -c3 -s ' ' -t | sort -nr | nl | head -n10"
 alias mktouch=mkdir_touch # Recursively create parent directories and touch file
+
+# Quick Look preview: ql <file>...  (several files: arrows step through, grid button shows all)
+# qlmanage never takes focus on its own, so activate it (pid-based: works under any WM),
+# then Esc closes it. Blocks until the preview closes, like before.
+ql() {
+  (( $# )) || { echo "usage: ql <file>..." >&2; return 1 }
+  setopt local_options no_monitor no_notify
+  qlmanage -p "$@" >/dev/null 2>&1 &
+  local pid=$!
+  osascript -l JavaScript -e "
+    ObjC.import('AppKit');
+    for (let i = 0; i < 40; i++) {
+      const app = \$.NSRunningApplication.runningApplicationWithProcessIdentifier($pid);
+      if (app && !app.isNil()) {
+        app.activateWithOptions(3);
+        if (\$.NSWorkspace.sharedWorkspace.frontmostApplication.processIdentifier == $pid) break;
+      }
+      delay(0.05);
+    }" >/dev/null 2>&1
+  wait $pid
+}
+
