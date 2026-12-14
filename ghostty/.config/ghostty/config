@@ -24,7 +24,7 @@ window-vsync = true
 confirm-close-surface = false
 
 # Quick terminal
-keybind = global:°=toggle_quick_terminal
+keybind = global:§=toggle_quick_terminal
 quick-terminal-position = top
 quick-terminal-screen = mouse
 quick-terminal-size = 55%
