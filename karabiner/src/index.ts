@@ -54,7 +54,8 @@ const rules = [
   ]),
 
   rule('Overwrites: All').manipulators([
-    map('right_shift').to('fn'),
+    // Hold = shift, tap alone = fn (macOS fn/🌐 switches input source)
+    map('right_shift').to('right_shift').toIfAlone('fn'),
     map('fn').to('right_control'),
     map('m', 'left_command').to('m')
   ]),
