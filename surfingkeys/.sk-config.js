@@ -32,9 +32,9 @@ map('gt', 'T');
 map('H', 'S');
 map('L', 'D');
 
-// Remap tab switching to J, K
-map('J', 'R');
-map('K', 'E');
+// Remap tab switching: J = left, K = right (Vimium-style)
+map('J', 'E');
+map('K', 'R');
 
 // an example to remove mapkey `Ctrl-i`
 unmap('<ctrl-i>');
